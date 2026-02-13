@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Natal Widuri Pasaribu ❤️</title>
+<style>
+body, html {
+  margin: 0;
+  height: 100%;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+/* Slide */
+.slide {
+  display: none;
+  position: relative;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  color: white;
+  padding: 40px;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+
+.slide > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Active slide */
+.slide.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Tombol container sedikit di atas bawah */
+.button-container {
+  position: absolute;
+  bottom: 15%; /* jarak dari bawah layar */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+}
+
+/* Tombol */
+button {
+  padding: 12px 24px;
+  border-radius: 20px;
+  border: none;
+  font-size: 16px;
+  background: pink;
+  color: white;
+  cursor: pointer;
+}
+button:hover {
+  background: deeppink;
+}
+</style>
+</head>
+<body>
+
+<!-- Musik -->
+<audio id="bgm" loop>
+  <source src="https://image2url.com/r2/default/audio/1770996497948-a3effa46-fb3c-4fb7-b32f-1f5e69111f8c.mp3" type="audio/mpeg">
+  Your browser does not support audio
+</audio>
+
+<!-- Slide 1 -->
+<div class="slide active" style="background-image:url('https://image2url.com/r2/default/images/1770993636527-0015da27-6443-4ca1-b889-cca5c8f330c3.jpg')">
+  <h1>Natal Widuri Pasaribu ❤️</h1>
+  <p>“Love is patient, love is kind.”<br><small>1 Corinthians 13:4</small></p>
+  <div class="button-container">
+    <button onclick="next()">Yes ❤️</button>
+  </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" style="background-image:url('https://image2url.com/r2/default/images/1770994226618-6d46922c-b066-4fae-9d1b-ce4cddcb996b.jpg')">
+  <p>“I have found the one whom my soul loves.”<br><small>Song of Solomon 3:4</small></p>
+  <div class="button-container">
+    <button onclick="back()">Back ⬅️</button>
+    <button onclick="next()">Next ➡️</button>
+  </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" style="background-image:url('https://image2url.com/r2/default/images/1770994360387-ae888e82-e8a6-4f66-9df7-22a5a14bdc21.jpg')">
+  <p>“Many waters cannot quench love.”<br><small>Song of Solomon 8:7</small></p>
+  <div class="button-container">
+    <button onclick="back()">Back ⬅️</button>
+    <button onclick="next()">Next ➡️</button>
+  </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide" style="background-image:url('https://image2url.com/r2/default/images/1770994516508-0946a299-4244-437c-b9f5-d23064befb0d.jpg')">
+  <p>“Above all, love each other deeply.”<br><small>1 Peter 4:8</small></p>
+  <div class="button-container">
+    <button onclick="back()">Back ⬅️</button>
+    <button onclick="next()">Next ➡️</button>
+  </div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide" style="background-image:url('https://image2url.com/r2/default/images/1770994618536-ac01643b-2ffb-4fb9-a03b-bb008ddcacbd.jpg')">
+  <p>“Let all that you do be done in love.”<br><small>1 Corinthians 16:14</small></p>
+  <div class="button-container">
+    <button onclick="back()">Back ⬅️</button>
+    <button onclick="next()">Next ➡️</button>
+  </div>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide" style="background-image:url('https://image2url.com/r2/default/images/1770994720945-8caaa8e2-3a19-4541-b296-b56a42af119f.jpg')">
+  <h1>I Love You ❤️</h1>
+  <p>Natal, you are God’s beautiful gift in my life.<br>I choose you, today and always.</p>
+  <div class="button-container">
+    <button onclick="back()">Back ⬅️</button>
+  </div>
+</div>
+
+<script>
+let slides = document.querySelectorAll('.slide');
+let i = 0;
+let played = false;
+
+function next(){
+  slides[i].classList.remove('active');
+  i++;
+  if(i >= slides.length) i = slides.length - 1;
+  slides[i].classList.add('active');
+  
+  if(!played){
+    document.getElementById('bgm').play();
+    played = true;
+  }
+}
+
+function back(){
+  slides[i].classList.remove('active');
+  i--;
+  if(i < 0) i = 0;
+  slides[i].classList.add('active');
+}
+</script>
+
+</body>
+</html>
